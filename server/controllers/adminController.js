@@ -152,6 +152,7 @@ export const moderateProduct = asyncHandler(async (req, res) => {
     product.approvalStatus = approvalStatus;
     product.rejectionReason = approvalStatus === 'rejected' ? rejectionReason.trim() : '';
 
+    // Push instant Socket.IO + persistent notifications only for terminal moderation decisions
     if (approvalStatus === 'approved' || approvalStatus === 'rejected') {
       await createNotification(
         {

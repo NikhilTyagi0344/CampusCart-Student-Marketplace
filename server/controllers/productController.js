@@ -114,6 +114,8 @@ export const getHomepageData = asyncHandler(async (req, res) => {
     .filter((c) => academicSlugs.has(c.slug))
     .map((c) => c._id);
 
+  // Curated homepage shelves group multiple category slugs into cohesive discovery rows
+  // without hardcoding database ObjectIds that differ across local environments.
   const [popularElectronics, academicEssentials] = await Promise.all([
     Product.find({
       category: { $in: electronicsCatIds },
@@ -303,6 +305,8 @@ export const getProducts = asyncHandler(async (req, res) => {
     filter.seller = { $in: qualifiedSellers.map((s) => s._id) };
   }
 
+  // Map UI sort keys through a strict allowlist instead of forwarding raw query strings
+  // to Mongoose .sort(), preventing field probing or unindexed sort DOS attacks.
   const sortMap = {
     newest: { createdAt: -1 },
     oldest: { createdAt: 1 },
