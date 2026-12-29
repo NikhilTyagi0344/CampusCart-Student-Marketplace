@@ -22,9 +22,13 @@ import AdminLayout from '../../layouts/AdminLayout';
 import { DashboardSkeleton } from '../../components/common/Skeletons';
 import Button from '../../components/common/Button';
 import api from '../../services/api';
+import useThemeStore from '../../store/useThemeStore';
+import { getChartTooltipStyle } from '../../utils/chartTheme';
 import { formatINR, formatRelativeTime } from '../../utils/formatters';
 
 export default function AdminDashboardPage() {
+  const theme = useThemeStore((s) => s.theme);
+  const tooltipStyle = getChartTooltipStyle(theme);
   const [analytics, setAnalytics] = useState(null);
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -134,7 +138,7 @@ export default function AdminDashboardPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
                     <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                     <YAxis tick={{ fontSize: 12 }} />
-                    <Tooltip formatter={(val) => formatINR(val)} />
+                    <Tooltip formatter={(val) => formatINR(val)} contentStyle={tooltipStyle} />
                     <Bar dataKey="revenue" fill="#059669" radius={[8, 8, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
