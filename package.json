@@ -1,0 +1,29 @@
+{
+  "name": "campuscart-student-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CampusCart – Student Marketplace (Buy Smart. Sell Easy. Stay Connected.)",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,CLIENT -c green,cyan \"npm --workspace=server run dev\" \"npm --workspace=client run dev\"",
+    "server": "npm --workspace=server run dev",
+    "client": "npm --workspace=client run dev",
+    "seed": "npm --workspace=server run seed",
+    "build": "npm --workspace=client run build",
+    "test": "npm --workspace=server test && npm --workspace=client test",
+    "test:server": "npm --workspace=server test",
+    "test:client": "npm --workspace=client test",
+    "lint": "npm --workspace=server run lint && npm --workspace=client run lint",
+    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.4.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
