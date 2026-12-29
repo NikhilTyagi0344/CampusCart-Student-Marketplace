@@ -13,7 +13,9 @@ describe('CampusCart Static & Support Pages', () => {
         <AboutUsPage />
       </MemoryRouter>
     );
-    expect(screen.getByText('Buy Smart. Sell Easy. Stay Connected.')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Buy Smart. Sell Easy. Stay Connected.' })
+    ).toBeInTheDocument();
     expect(screen.getByText('Peer-to-Peer Campus Trust')).toBeInTheDocument();
   });
 
@@ -34,7 +36,9 @@ describe('CampusCart Static & Support Pages', () => {
         <SafetyGuidelinesPage />
       </MemoryRouter>
     );
-    expect(screen.getByText('Campus Safety Guidelines')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Campus Safety Guidelines' })
+    ).toBeInTheDocument();
     expect(screen.getByText('Main Library Steps')).toBeInTheDocument();
   });
 
