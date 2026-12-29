@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { body } from 'express-validator';
 import {
   getCsrfToken,
+  getSessionStatus,
   registerStudent,
   loginStudent,
   loginAdmin,
@@ -13,7 +14,7 @@ import {
   getSellerProfile,
   clearSearchHistory,
 } from '../controllers/authController.js';
-import { protect } from '../middleware/auth.js';
+import { optionalAuth, protect } from '../middleware/auth.js';
 import { authLimiter } from '../middleware/rateLimiter.js';
 import { validateRequest } from '../middleware/validate.js';
 import { uploadAvatarImage } from '../config/multer.js';
@@ -21,6 +22,7 @@ import { uploadAvatarImage } from '../config/multer.js';
 const router = Router();
 
 router.get('/csrf-token', getCsrfToken);
+router.get('/session', optionalAuth, getSessionStatus);
 
 router.post(
   '/register',

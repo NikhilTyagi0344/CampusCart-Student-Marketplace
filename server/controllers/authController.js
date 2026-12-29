@@ -218,6 +218,29 @@ export const logoutUser = asyncHandler(async (_req, res) => {
 });
 
 /**
+ * GET /api/auth/session
+ * Non-erroring session probe for SPA initialization (returns 200 for both guests and signed-in users
+ * so browsers do not log spurious 401 console errors on public landing pages).
+ */
+export const getSessionStatus = asyncHandler(async (req, res) => {
+  if (!req.user) {
+    return res.json({
+      success: true,
+      authenticated: false,
+      user: null,
+      badges: { cartCount: 0, wishlistCount: 0, unreadNotifications: 0, unreadMessages: 0 },
+    });
+  }
+  const badges = await getUserBadges(req.user._id);
+  res.json({
+    success: true,
+    authenticated: true,
+    user: req.user,
+    badges,
+  });
+});
+
+/**
  * GET /api/auth/me
  * Returns the authenticated user's profile and real-time badge counts.
  */
