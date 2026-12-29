@@ -31,7 +31,7 @@ export default function MessagesPage() {
   const [sending, setSending] = useState(false);
   const [otherTyping, setOtherTyping] = useState(false);
 
-  const messagesEndRef = useRef(null);
+  const messagesContainerRef = useRef(null);
   const typingTimerRef = useRef(null);
 
   const loadConversations = async () => {
@@ -115,7 +115,10 @@ export default function MessagesPage() {
   }, [conversationId, user?._id, refreshMe]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Scroll only the internal chat message pane so the page header and navbar stay steady
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+    }
   }, [messages, otherTyping]);
 
   const handleTypingChange = (val) => {
@@ -314,7 +317,10 @@ export default function MessagesPage() {
                 </div>
 
                 {/* Messages Feed */}
-                <div className="flex-1 space-y-3 overflow-y-auto bg-slate-50/70 p-5 dark:bg-slate-950/60">
+                <div
+                  ref={messagesContainerRef}
+                  className="max-h-[450px] flex-1 space-y-3 overflow-y-auto bg-slate-50/70 p-5 dark:bg-slate-950/60"
+                >
                   {messages.map((msg) => {
                     const isMine =
                       (msg.sender?._id || msg.sender) === user?._id;
@@ -352,7 +358,6 @@ export default function MessagesPage() {
                   {otherTyping && (
                     <p className="text-xs italic text-brand-muted">Student is typing...</p>
                   )}
-                  <div ref={messagesEndRef} />
                 </div>
 
                 {/* Composer */}
