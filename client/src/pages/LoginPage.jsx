@@ -71,6 +71,7 @@ export default function LoginPage() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
                 placeholder="aarav.sharma@campuscart.edu.in"
                 className="cc-input"
                 {...register('email', { required: 'College email is required' })}
@@ -86,6 +87,7 @@ export default function LoginPage() {
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
                   placeholder="Enter your password"
                   className="cc-input pr-11"
                   {...register('password', { required: 'Password is required' })}
