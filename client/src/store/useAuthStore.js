@@ -30,13 +30,14 @@ const useAuthStore = create((set, get) => {
     },
 
     initAuth: async () => {
+      if (get().isLoading || get().isInitialized) return;
       set({ isLoading: true });
       try {
         await ensureCsrfToken().catch(() => {});
-        const { data } = await api.get('/auth/me');
+        const { data } = await api.get('/auth/session');
         set({
-          user: data.user,
-          isAuthenticated: Boolean(data.user),
+          user: data.user || null,
+          isAuthenticated: Boolean(data.authenticated && data.user),
           badges: data.badges || get().badges,
           isInitialized: true,
           isLoading: false,
