@@ -69,6 +69,7 @@ export default function RegisterPage() {
                 <input
                   id="fullName"
                   type="text"
+                  autoComplete="name"
                   placeholder="e.g. Rohan Sharma"
                   className="cc-input"
                   {...register('fullName', {
@@ -108,6 +109,7 @@ export default function RegisterPage() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
                 placeholder="name@campuscart.edu.in"
                 className="cc-input"
                 {...register('email', {
@@ -161,6 +163,7 @@ export default function RegisterPage() {
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
                   placeholder="Minimum 8 characters"
                   className="cc-input pr-11"
                   {...register('password', {
