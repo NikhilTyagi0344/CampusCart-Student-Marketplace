@@ -58,6 +58,7 @@ export default function AdminLoginPage() {
               <input
                 id="admin-email"
                 type="email"
+                autoComplete="email"
                 placeholder="admin@campuscart.edu.in"
                 className="cc-input"
                 {...register('email', { required: 'Admin email is required' })}
@@ -73,6 +74,7 @@ export default function AdminLoginPage() {
                 <input
                   id="admin-password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
                   placeholder="Administrator password"
                   className="cc-input pr-11"
                   {...register('password', { required: 'Password is required' })}
