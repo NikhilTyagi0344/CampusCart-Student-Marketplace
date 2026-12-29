@@ -552,16 +552,25 @@ export default function ProductDetailsPage() {
 
       {/* Make an Offer Modal */}
       {offerModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="offer-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+        >
           <div className="relative w-full max-w-md rounded-2xl border border-brand-border bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
             <button
               type="button"
+              aria-label="Close offer modal"
               onClick={() => setOfferModalOpen(false)}
-              className="absolute right-4 top-4 rounded-lg p-1 text-brand-muted hover:bg-slate-100"
+              className="absolute right-4 top-4 rounded-lg p-1 text-brand-muted hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <X className="h-4 w-4" />
             </button>
-            <h3 className="font-heading text-lg font-extrabold text-brand-navy dark:text-white">
+            <h3
+              id="offer-modal-title"
+              className="font-heading text-lg font-extrabold text-brand-navy dark:text-white"
+            >
               Make a Price Offer
             </h3>
             <p className="mt-1 text-xs text-brand-muted">
@@ -612,16 +621,25 @@ export default function ProductDetailsPage() {
 
       {/* Report Listing Modal */}
       {reportModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="report-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+        >
           <div className="relative w-full max-w-md rounded-2xl border border-brand-border bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
             <button
               type="button"
+              aria-label="Close report modal"
               onClick={() => setReportModalOpen(false)}
-              className="absolute right-4 top-4 rounded-lg p-1 text-brand-muted hover:bg-slate-100"
+              className="absolute right-4 top-4 rounded-lg p-1 text-brand-muted hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <X className="h-4 w-4" />
             </button>
-            <h3 className="font-heading text-lg font-extrabold text-brand-navy dark:text-white">
+            <h3
+              id="report-modal-title"
+              className="font-heading text-lg font-extrabold text-brand-navy dark:text-white"
+            >
               Report Listing
             </h3>
             <p className="mt-1 text-xs text-brand-muted">
