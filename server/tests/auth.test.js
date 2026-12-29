@@ -98,6 +98,11 @@ describe('Authentication & Role Authorization API', () => {
     expect(meRes.status).toBe(200);
     expect(meRes.body.user.email).toBe('aman@campuscart.edu.in');
 
+    const sessionAuthed = await agent.get('/api/auth/session');
+    expect(sessionAuthed.status).toBe(200);
+    expect(sessionAuthed.body.authenticated).toBe(true);
+    expect(sessionAuthed.body.user.email).toBe('aman@campuscart.edu.in');
+
     const pwRes = await agent
       .put('/api/auth/change-password')
       .set('X-XSRF-TOKEN', csrfToken)
@@ -113,6 +118,11 @@ describe('Authentication & Role Authorization API', () => {
 
     const postLogoutMe = await agent.get('/api/auth/me');
     expect(postLogoutMe.status).toBe(401);
+
+    const postLogoutSession = await agent.get('/api/auth/session');
+    expect(postLogoutSession.status).toBe(200);
+    expect(postLogoutSession.body.authenticated).toBe(false);
+    expect(postLogoutSession.body.user).toBeNull();
   });
 
   it('enforces separate admin login portal and blocks suspended accounts', async () => {
