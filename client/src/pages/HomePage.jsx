@@ -207,10 +207,10 @@ export default function HomePage() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-brand-navy dark:text-white">
+                    <p className="line-clamp-2 text-xs font-bold leading-snug text-brand-navy sm:text-[13px] dark:text-white">
                       {cat.name}
                     </p>
-                    <p className="text-xs text-brand-muted dark:text-slate-400">
+                    <p className="mt-0.5 text-[11px] text-brand-muted dark:text-slate-400">
                       {cat.productCount || 0} items
                     </p>
                   </div>
