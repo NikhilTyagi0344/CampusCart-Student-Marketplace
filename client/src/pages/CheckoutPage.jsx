@@ -64,6 +64,8 @@ export default function CheckoutPage() {
     };
   }, [productIdParam, fetchCart]);
 
+  // Derive checkout line items either from direct Buy Now URL param or active Cart items.
+  // Backend re-verifies product availability and any accepted negotiated offer prices on submit.
   const checkoutItems = productIdParam
     ? directProduct
       ? [

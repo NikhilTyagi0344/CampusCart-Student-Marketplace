@@ -127,6 +127,7 @@ export const createOrder = asyncHandler(async (req, res) => {
   for (const prod of reservedProducts) {
     const sellerId = prod.seller.toString();
     const offer = offerMap.get(prod._id.toString());
+    // Never trust client-submitted pricing: use accepted Offer amount or listed MongoDB sellingPrice
     const verifiedUnitPrice =
       offer && offer.acceptedPrice > 0 ? offer.acceptedPrice : prod.sellingPrice;
 
