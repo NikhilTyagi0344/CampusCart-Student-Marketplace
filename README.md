@@ -87,7 +87,7 @@ npm run dev
 
 ```powershell
 npm run build      # Build production frontend bundle into client/dist
-npm test           # Run all backend Supertest + frontend Vitest suites
+npm test           # Run 18 backend Supertest + frontend Vitest files (40 tests)
 npm run lint       # Run ESLint across server and client
 ```
 
