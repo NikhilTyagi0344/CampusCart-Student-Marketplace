@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#064E3B" />
+  <!-- Shopping bag body -->
+  <path
+    d="M17 26C17 24.3431 18.3431 23 20 23H44C45.6569 23 47 24.3431 47 26L49 48C49.18 50.2 47.45 52 45.25 52H18.75C16.55 52 14.82 50.2 15 48L17 26Z"
+    fill="#059669"
+    stroke="#ECFDF5"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Bag handles -->
+  <path
+    d="M25 23V19.5C25 15.9101 28.134 13 32 13C35.866 13 39 15.9101 39 19.5V23"
+    stroke="#ECFDF5"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <!-- Graduation cap overlay on top / center -->
+  <path
+    d="M32 29L44 34.5L32 40L20 34.5L32 29Z"
+    fill="#ECFDF5"
+  />
+  <path
+    d="M25 37V41.5C25 43.433 28.134 45 32 45C35.866 45 39 43.433 39 41.5V37"
+    stroke="#ECFDF5"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <!-- Tassel in accent orange -->
+  <path d="M43 35V42" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="43" cy="43.5" r="2" fill="#F97316" />
+</svg>
