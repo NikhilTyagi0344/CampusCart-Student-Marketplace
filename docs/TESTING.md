@@ -21,13 +21,16 @@ All backend integration tests execute against an isolated test MongoDB database 
 | Server | `tests/dashboardReports.test.js` | 2 | Formula-injection sanitization in `toCsv`, Student Dashboard KPI aggregation, report submission & admin resolution hiding flagged product |
 | Server | `tests/categoriesAndEdgeCases.test.js` | 2 | Admin category CRUD, in-use category delete protection, draft visibility (`404` to non-owners), offer withdrawal |
 | Server | `tests/profile.test.js` | 1 | Profile update, avatar upload + magic-byte validation, public seller storefront |
+| Server | `tests/multiSellerCheckout.test.js` | 1 | Multi-seller cart splitting into per-seller orders and compensating rollback on conflict |
+| Server | `tests/notificationsAndReviews.test.js` | 1 | Notification deletion and review edit/delete seller rating recalculation |
 | Client | `tests/formatters.test.js` | 3 | `formatINR` Indian Rupee formatting, `evaluatePasswordStrength`, `getAssetUrl` |
 | Client | `tests/store.test.js` | 2 | Zustand `useThemeStore` light/dark toggle + storage persistence, `useAuthStore` badge counter bounds |
 | Client | `tests/components.test.jsx` | 3 | `BrandLogo`, `ProductCard`, `RatingStars` rendering |
 | Client | `tests/uiControls.test.jsx` | 4 | `ConditionBadge`, `StatusBadge`, `ConfirmDialog` callbacks, `Pagination`, `EmptyState` |
 | Client | `tests/pages.test.jsx` | 4 | `AboutUsPage`, `HelpFaqPage` search filtering, `SafetyGuidelinesPage`, `NotFoundPage` |
 | Client | `tests/galleryUploader.test.jsx` | 2 | `ProductImageGallery` thumbnail switching & lightbox zoom, `DragDropImageUploader` reordering & removal |
-| **Total** | **15 Test Files** | **35 Tests** | **35 Passed, 0 Failed** |
+| Client | `tests/searchAndNav.test.jsx` | 3 | `SearchBar` trimmed submit, `MobileBottomNav` 5-tab routes, `Footer` links |
+| **Total** | **18 Test Files** | **40 Tests** | **40 Passed, 0 Failed** |
 
 ---
 
