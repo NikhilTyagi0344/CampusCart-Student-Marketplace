@@ -242,7 +242,12 @@ export default function OffersPage() {
 
       {/* Counteroffer Modal */}
       {counterTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="counter-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+        >
           <div className="w-full max-w-md rounded-2xl border border-brand-border bg-white p-6 shadow-xl dark:border-slate-700 dark:bg-slate-900">
             <h3 className="font-heading text-lg font-bold text-brand-navy dark:text-white">
               Send Counteroffer
