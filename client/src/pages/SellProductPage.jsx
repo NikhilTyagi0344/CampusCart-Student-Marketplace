@@ -9,6 +9,7 @@ export default function SellProductPage() {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
 
+  // Serialize form fields and binary image Files as multipart/form-data for Multer disk storage
   const handleCreate = async (values, images) => {
     setSubmitting(true);
     try {

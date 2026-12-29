@@ -33,6 +33,7 @@ export default function EditProductPage() {
         formData.append(key, val);
       });
 
+      // Send retained existing image URLs in their user-reordered sequence alongside new File uploads
       const retainedExisting = images.filter((i) => i.isExisting).map((i) => i.url);
       formData.append('existingImages', JSON.stringify(retainedExisting));
 
