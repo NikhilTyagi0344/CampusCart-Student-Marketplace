@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle, Edit3, Eye, Heart, PlusCircle, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -17,7 +17,7 @@ export default function MyListingsPage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  const loadListings = async () => {
+  const loadListings = useCallback(async () => {
     setLoading(true);
     try {
       const { data } = await api.get('/products/my-listings', {
@@ -29,11 +29,11 @@ export default function MyListingsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [statusFilter]);
 
   useEffect(() => {
     loadListings();
-  }, [statusFilter]);
+  }, [loadListings]);
 
   const handleStatusToggle = async (productId, nextStatus) => {
     try {

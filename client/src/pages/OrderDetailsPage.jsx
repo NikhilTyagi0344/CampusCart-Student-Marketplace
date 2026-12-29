@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -14,7 +14,6 @@ import DashboardLayout from '../layouts/DashboardLayout';
 import Button from '../components/common/Button';
 import { StatusBadge } from '../components/common/Badge';
 import RatingStars from '../components/common/RatingStars';
-import ConfirmDialog from '../components/common/ConfirmDialog';
 import api from '../services/api';
 import useAuthStore from '../store/useAuthStore';
 import { formatDate, formatINR, formatTime, getAssetUrl } from '../utils/formatters';
@@ -38,7 +37,7 @@ export default function OrderDetailsPage() {
   const [reviewComment, setReviewComment] = useState('');
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
 
-  const fetchOrder = () => {
+  const fetchOrder = useCallback(() => {
     setLoading(true);
     api
       .get(`/orders/${id}`)
@@ -49,11 +48,11 @@ export default function OrderDetailsPage() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchOrder();
-  }, [id]);
+  }, [fetchOrder]);
 
   const handleStatusChange = async (nextStatus, note = '') => {
     setUpdating(true);
@@ -375,15 +374,43 @@ export default function OrderDetailsPage() {
         </div>
       </div>
 
-      <ConfirmDialog
-        open={cancelOpen}
-        title="Cancel Pickup Order"
-        message="Cancelling restores this item back to Available on CampusCart so other students can buy it."
-        confirmLabel="Cancel Order"
-        loading={updating}
-        onConfirm={() => handleStatusChange('Cancelled', cancelReason)}
-        onCancel={() => setCancelOpen(false)}
-      />
+      {cancelOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-brand-border bg-white p-6 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+            <h3 className="font-heading text-lg font-bold text-brand-navy dark:text-white">
+              Cancel Pickup Order
+            </h3>
+            <p className="mt-1 text-xs text-brand-muted">
+              Cancelling restores this item back to Available on CampusCart so other students can buy it.
+            </p>
+            <div className="mt-4">
+              <label className="cc-label" htmlFor="cancel-reason">
+                Reason for Cancellation (Optional)
+              </label>
+              <input
+                id="cancel-reason"
+                type="text"
+                placeholder="e.g. Schedule conflict for campus pickup"
+                value={cancelReason}
+                onChange={(e) => setCancelReason(e.target.value)}
+                className="cc-input"
+              />
+            </div>
+            <div className="mt-5 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setCancelOpen(false)} disabled={updating}>
+                Keep Order
+              </Button>
+              <Button
+                variant="danger"
+                loading={updating}
+                onClick={() => handleStatusChange('Cancelled', cancelReason)}
+              >
+                Confirm Cancel
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </DashboardLayout>
   );
 }

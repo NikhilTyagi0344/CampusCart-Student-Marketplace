@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, CheckCircle2, Eye, PackageCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -14,7 +14,7 @@ export default function MySalesPage() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [loading, setLoading] = useState(true);
 
-  const loadSales = () => {
+  const loadSales = useCallback(() => {
     setLoading(true);
     api
       .get('/orders/sales', { params: { status: statusFilter } })
@@ -26,11 +26,11 @@ export default function MySalesPage() {
         toast.error('Failed to load sales orders');
         setLoading(false);
       });
-  };
+  }, [statusFilter]);
 
   useEffect(() => {
     loadSales();
-  }, [statusFilter]);
+  }, [loadSales]);
 
   const handleQuickAction = async (orderId, nextStatus) => {
     try {
