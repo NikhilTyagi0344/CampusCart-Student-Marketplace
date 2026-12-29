@@ -488,8 +488,8 @@ def build_pdf():
     )
     test_rows = [
         ["Verification Suite", "Scope & Verified Outcome"],
-        ["Backend Integration (Vitest + Supertest)", "9 test files, 17 tests passed (Auth/CSRF, Multer magic bytes, Search, Cart/Wishlist, Atomic concurrency lock, Offer checkout verification, Chat privacy, Verified reviews, Admin analytics & CSV)"],
-        ["Frontend Unit & Component (Vitest + RTL)", "6 test files, 18 tests passed (INR formatters, Password strength, Zustand Theme/Auth stores, ProductCard, Gallery/Zoom, Uploader reorder, UI controls, Support pages)"],
+        ["Backend Integration (Vitest + Supertest)", "11 test files, 19 tests passed (Auth/CSRF, Multer magic bytes, Search, Cart/Wishlist, Atomic concurrency lock, Multi-seller checkout, Offer verification, Chat privacy, Verified reviews, Admin analytics & CSV)"],
+        ["Frontend Unit & Component (Vitest + RTL)", "7 test files, 21 tests passed (INR formatters, Password strength, Zustand Theme/Auth stores, ProductCard, Gallery/Zoom, Uploader reorder, SearchBar, MobileNav, UI controls, Support pages)"],
         ["Production Build & Linting", "npm run build succeeded cleanly; ESLint exited with 0 errors and 0 warnings across server & client"],
         ["Browser QA (Headless Chromium)", "25+ routes verified: 0 console errors, 0 failed HTTP requests, all 60 local images loaded, zero horizontal overflow at 375px, 768px, 1024px, 1440px, and 1920px"],
     ]
@@ -500,7 +500,7 @@ def build_pdf():
     story.append(
         Paragraph(
             "CampusCart runs reproducibly on a local Windows workstation using npm install, npm run seed, and npm run dev. "
-            "All 35 automated tests pass, production builds bundle cleanly into vendor-split chunks under 500 KB, and all "
+            "All 40 automated tests pass, production builds bundle cleanly into vendor-split chunks under 500 KB, and all "
             "buyer, seller, and administrator workflows operate seamlessly against local MongoDB.",
             st["body"],
         )
