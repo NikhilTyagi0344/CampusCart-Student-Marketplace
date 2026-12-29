@@ -12,10 +12,33 @@ function applyThemeClass(theme) {
   }
 }
 
-function getInitialTheme() {
+function readSavedTheme() {
   if (typeof window === 'undefined') return 'light';
-  const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-  const initial = saved === 'dark' ? 'dark' : 'light';
+  try {
+    const storage = window.localStorage;
+    if (storage && typeof storage.getItem === 'function') {
+      return storage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    }
+  } catch {
+    // Ignore storage access restrictions
+  }
+  return 'light';
+}
+
+function writeSavedTheme(value) {
+  if (typeof window === 'undefined') return;
+  try {
+    const storage = window.localStorage;
+    if (storage && typeof storage.setItem === 'function') {
+      storage.setItem(THEME_STORAGE_KEY, value);
+    }
+  } catch {
+    // Ignore storage access restrictions
+  }
+}
+
+function getInitialTheme() {
+  const initial = readSavedTheme();
   applyThemeClass(initial);
   return initial;
 }
@@ -27,18 +50,14 @@ const useThemeStore = create((set) => ({
   theme: getInitialTheme(),
   setTheme: (nextTheme) => {
     const resolved = nextTheme === 'dark' ? 'dark' : 'light';
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(THEME_STORAGE_KEY, resolved);
-    }
+    writeSavedTheme(resolved);
     applyThemeClass(resolved);
     set({ theme: resolved });
   },
   toggleTheme: () =>
     set((state) => {
       const next = state.theme === 'dark' ? 'light' : 'dark';
-      if (typeof window !== 'undefined') {
-        window.localStorage.setItem(THEME_STORAGE_KEY, next);
-      }
+      writeSavedTheme(next);
       applyThemeClass(next);
       return { theme: next };
     }),
