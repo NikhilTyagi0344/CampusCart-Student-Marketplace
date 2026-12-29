@@ -68,7 +68,7 @@
 - *(Insert `docs/screenshots/09-admin-dashboard.png` and `10-admin-analytics.png`)*
 
 ### Slide 13: Automated Testing & Browser QA
-- **15 test files / 35 automated tests passing** (Vitest + Supertest + React Testing Library) against isolated `campuscart_test` DB.
+- **18 test files / 40 automated tests passing** (Vitest + Supertest + React Testing Library) against isolated `campuscart_test` DB.
 - **0 console errors, 0 failed requests** across 25+ visited pages in Chromium.
 - **5 responsive viewports verified:** `375px`, `768px`, `1024px`, `1440px`, `1920px` with zero horizontal overflow.
 

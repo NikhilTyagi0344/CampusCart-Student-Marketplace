@@ -149,7 +149,7 @@ Thirteen Mongoose schemas model users, catalog categories, listings, shopping ca
 
 ## 15. Testing
 
-- **Automated Testing (`npm test`):** 15 Vitest/Supertest test files (35 total tests: 17 backend API integration tests on `campuscart_test` DB + 18 frontend unit/component tests) all passing with zero failures.
+- **Automated Testing (`npm test`):** 18 Vitest/Supertest test files (40 total tests: 19 backend API integration tests on `campuscart_test` DB + 21 frontend unit/component tests) all passing with zero failures.
 - **Static & Build Verification:** `npm run build` and `npm run lint` succeed with 0 errors and 0 warnings.
 - **Browser QA:** Headless Chromium sweep across 25+ routes and 5 viewports (`375px`, `768px`, `1024px`, `1440px`, `1920px`) confirmed zero console errors, zero failed network requests, zero broken images, and zero horizontal overflow.
 
