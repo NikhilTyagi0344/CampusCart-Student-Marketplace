@@ -21,6 +21,8 @@ export default function ExplorePage() {
   const [layout, setLayout] = useState('grid');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
+  // Keep all search & filter state in URL query parameters so filtered results are shareable
+  // and browser back/forward navigation restores the exact filter combination.
   const q = searchParams.get('q') || '';
   const category = searchParams.get('category') || 'all';
   const minPrice = searchParams.get('minPrice') || '';
