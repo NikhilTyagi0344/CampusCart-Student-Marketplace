@@ -257,10 +257,10 @@ async function runSeed() {
       // Distribute ownership cleanly across students (Aarav owns items 0, 15, 30, 45; Ananya owns 1, 16, 31, 46...)
       const seller = students[i % students.length];
 
-      // Mark 6 items sold and 2 reserved to match sample orders below
+      // Mark 8 items sold (including 2 owned by Aarav for rich Student Dashboard chart) and 2 reserved
       let status = 'available';
       let stock = 1;
-      if ([3, 10, 21, 32, 43, 53].includes(i)) {
+      if ([3, 10, 21, 30, 32, 43, 45, 53].includes(i)) {
         status = 'sold';
         stock = 0;
       } else if ([7, 29].includes(i)) {
@@ -361,6 +361,20 @@ async function runSeed() {
       status: 'Pending',
       monthsAgo: 0,
     },
+    {
+      orderNumber: 'CC-2026-10009',
+      productIndex: 45,
+      buyerIndex: 4,
+      status: 'Completed',
+      monthsAgo: 2,
+    },
+    {
+      orderNumber: 'CC-2026-10010',
+      productIndex: 30,
+      buyerIndex: 2,
+      status: 'Completed',
+      monthsAgo: 1,
+    },
   ];
 
   const createdOrders = [];
@@ -448,6 +462,12 @@ async function runSeed() {
         rating: 5,
         title: 'Sealed notebook pack',
         comment: 'Brand new unopened pack just as described. Friendly senior!',
+      },
+      {
+        orderIdx: 8,
+        rating: 5,
+        title: 'Smooth campus cycle handoff',
+        comment: 'Aarav met on time at Hostel Gate 2 and included the steel U-lock!',
       },
     ];
 
