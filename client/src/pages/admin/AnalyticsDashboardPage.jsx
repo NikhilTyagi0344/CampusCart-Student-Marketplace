@@ -8,6 +8,7 @@ import {
   Cell,
   Line,
   LineChart,
+  Legend,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -133,15 +134,17 @@ export default function AnalyticsDashboardPage() {
                       dataKey="count"
                       nameKey="status"
                       cx="50%"
-                      cy="50%"
-                      outerRadius={95}
-                      label={(entry) => `${entry.status} (${entry.count})`}
+                      cy="46%"
+                      outerRadius={76}
+                      innerRadius={38}
+                      paddingAngle={3}
                     >
                       {(data?.orderStatusDistribution || []).map((_, idx) => (
                         <Cell key={idx} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
                       ))}
                     </Pie>
                     <Tooltip />
+                    <Legend verticalAlign="bottom" height={36} />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
