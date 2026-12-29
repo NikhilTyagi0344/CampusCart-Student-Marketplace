@@ -75,14 +75,14 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-brand-border bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
         {/* Left: Brand */}
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
-            className="rounded-xl p-2 text-brand-navy hover:bg-slate-100 lg:hidden dark:text-slate-200 dark:hover:bg-slate-800"
+            className="rounded-xl p-1.5 text-brand-navy hover:bg-slate-100 lg:hidden dark:text-slate-200 dark:hover:bg-slate-800 sm:p-2"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -109,13 +109,13 @@ export default function Navbar() {
         </nav>
 
         {/* Right: Utility Icons & Profile */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {/* Dark/Light Mode Switch */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="rounded-xl p-2 text-brand-muted transition hover:bg-slate-100 hover:text-brand-navy dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-xl p-1.5 text-brand-muted transition hover:bg-slate-100 hover:text-brand-navy sm:p-2 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
           </button>
@@ -152,7 +152,7 @@ export default function Navbar() {
           <Link
             to="/cart"
             aria-label="Shopping Cart"
-            className="relative rounded-xl p-2 text-brand-navy transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="relative rounded-xl p-1.5 text-brand-navy transition hover:bg-slate-100 sm:p-2 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <ShoppingCart className="h-5 w-5" />
             {badges.cartCount > 0 && (
@@ -169,7 +169,7 @@ export default function Navbar() {
                 type="button"
                 onClick={handleOpenNotif}
                 aria-label="Notifications"
-                className="relative rounded-xl p-2 text-brand-navy transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="relative rounded-xl p-1.5 text-brand-navy transition hover:bg-slate-100 sm:p-2 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <Bell className="h-5 w-5" />
                 {displayNotifCount > 0 && (
@@ -240,11 +240,11 @@ export default function Navbar() {
 
           {/* Auth / Profile Dropdown */}
           {isAuthenticated && user ? (
-            <div ref={profileRef} className="relative ml-1">
+            <div ref={profileRef} className="relative ml-0.5 sm:ml-1">
               <button
                 type="button"
                 onClick={() => setProfileOpen(!profileOpen)}
-                className="flex items-center gap-2 rounded-full border border-brand-border bg-slate-50 py-1 pl-1 pr-3 text-sm font-semibold text-brand-navy transition hover:border-brand-primary dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="flex items-center gap-2 rounded-full border border-brand-border bg-slate-50 p-1 text-sm font-semibold text-brand-navy transition hover:border-brand-primary md:pr-3 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               >
                 {user.avatar ? (
                   <img
@@ -325,10 +325,10 @@ export default function Navbar() {
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <Link
                 to="/login"
-                className="rounded-xl px-3 py-2 text-sm font-semibold text-brand-navy hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-brand-navy hover:bg-slate-100 sm:px-3 sm:py-2 sm:text-sm dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Login
               </Link>

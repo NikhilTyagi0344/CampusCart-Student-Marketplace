@@ -5,11 +5,12 @@ import { Link } from 'react-router-dom';
  * in Primary Emerald (#059669), Dark Emerald (#064E3B), and Accent Orange (#F97316).
  */
 export default function BrandLogo({ showTagline = false, to = '/', size = 'md' }) {
-  const iconSize = size === 'sm' ? 'h-8 w-8' : size === 'lg' ? 'h-11 w-11' : 'h-9 w-9';
-  const textSize = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-2xl' : 'text-xl';
+  const iconSize = size === 'sm' ? 'h-8 w-8' : size === 'lg' ? 'h-11 w-11' : 'h-8 w-8 sm:h-9 sm:w-9';
+  const textSize =
+    size === 'sm' ? 'text-base sm:text-lg' : size === 'lg' ? 'text-2xl' : 'text-lg sm:text-xl';
 
   return (
-    <Link to={to} className="group inline-flex items-center gap-2.5 focus:outline-none">
+    <Link to={to} className="group inline-flex items-center gap-2 focus:outline-none sm:gap-2.5">
       <svg
         viewBox="0 0 64 64"
         fill="none"
