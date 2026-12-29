@@ -24,7 +24,7 @@ Verify every item below before academic review:
 - [x] Protected Admin Dashboard (users, products, categories, orders, reports, reviews, activity logs, Recharts analytics, CSV export)
 
 ## 3. Testing, Quality & Documentation
-- [x] 35 automated Vitest + Supertest tests passing (`npm test`)
+- [x] 40 automated Vitest + Supertest tests across 18 test files passing (`npm test`)
 - [x] ESLint clean (`0` errors, `0` warnings) & Production Vite build passing (`npm run build`)
 - [x] Multi-viewport Chromium QA verified (`375px`, `768px`, `1024px`, `1440px`, `1920px`)
 - [x] 150+ genuine meaningful Git commits pushed to `origin/main`

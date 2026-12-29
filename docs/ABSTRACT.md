@@ -20,4 +20,4 @@ Key engineering capabilities include:
 - **Real-Time Communication & Engagement:** `Socket.IO` private product conversations with typing indicators, read receipts, user blocking, conversation reporting, and instant notification delivery.
 - **Rule-Based Recommendations & Admin Governance:** Local scoring algorithms driven by browsing history, wishlist activity, purchases, and condition metrics alongside a protected Administrator Console offering user suspension, listing moderation, report resolution, live `Recharts` analytics, audit logs, and formula-safe CSV exports.
 
-CampusCart runs 100% locally without external cloud storage, paid APIs, or online payment gateways, and is validated through 35 automated Vitest/Supertest tests and multi-viewport Chromium browser verification.
+CampusCart runs 100% locally without external cloud storage, paid APIs, or online payment gateways, and is validated through 40 automated Vitest/Supertest tests and multi-viewport Chromium browser verification.
